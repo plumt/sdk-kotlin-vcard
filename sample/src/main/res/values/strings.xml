@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">vcard sample</string>
+    <string name="run_all">전부 부르기</string>
+    <string name="ready">버튼을 눌러 공개 함수를 불러 본다</string>
+</resources>
