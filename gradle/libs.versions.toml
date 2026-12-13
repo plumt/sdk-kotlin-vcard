@@ -1,0 +1,19 @@
+[versions]
+kotlin = "2.2.10"
+# 발행 산출물이 요구하는 kotlin-stdlib 하한(vcard/build.gradle.kts 의 coreLibrariesVersion)
+kotlin-stdlib-min = "2.0.21"
+agp = "9.0.1"
+binary-compatibility-validator = "0.17.0"
+maven-publish = "0.36.0"
+kover = "0.9.1"
+junit = "4.13.2"
+
+[libraries]
+junit = { module = "junit:junit", version.ref = "junit" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+binary-compatibility-validator = { id = "org.jetbrains.kotlinx.binary-compatibility-validator", version.ref = "binary-compatibility-validator" }
+maven-publish = { id = "com.vanniktech.maven.publish", version.ref = "maven-publish" }
+kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }
