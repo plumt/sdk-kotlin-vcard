@@ -1,0 +1,143 @@
+public final class net/plumt/vcard/FakeVCardCodec : net/plumt/vcard/VCardCodec {
+	public fun <init> ()V
+	public fun decode (Ljava/lang/String;)Lnet/plumt/vcard/VCardParseResult;
+	public fun encode (Lnet/plumt/vcard/VCard;)Ljava/lang/String;
+	public final fun getCalls ()Ljava/util/List;
+	public final fun setDecodeResult (Ljava/lang/String;Lnet/plumt/vcard/VCardParseResult;)V
+}
+
+public final class net/plumt/vcard/VCard {
+	public static final field Companion Lnet/plumt/vcard/VCard$Companion;
+	public fun <init> ()V
+	public static final fun builder ()Lnet/plumt/vcard/VCard$Builder;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAddress ()Ljava/lang/String;
+	public final fun getCompany ()Ljava/lang/String;
+	public final fun getDisplayName ()Ljava/lang/String;
+	public final fun getEmails ()Ljava/util/List;
+	public final fun getFamilyName ()Ljava/lang/String;
+	public final fun getGivenName ()Ljava/lang/String;
+	public final fun getNote ()Ljava/lang/String;
+	public final fun getPhones ()Ljava/util/List;
+	public final fun getTitle ()Ljava/lang/String;
+	public final fun getWebsite ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun toBuilder ()Lnet/plumt/vcard/VCard$Builder;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class net/plumt/vcard/VCard$Builder {
+	public final fun addEmail (Ljava/lang/String;)Lnet/plumt/vcard/VCard$Builder;
+	public final fun addPhone (Ljava/lang/String;)Lnet/plumt/vcard/VCard$Builder;
+	public final fun addPhone (Ljava/lang/String;Lnet/plumt/vcard/VCardPhoneType;)Lnet/plumt/vcard/VCard$Builder;
+	public final fun address (Ljava/lang/String;)Lnet/plumt/vcard/VCard$Builder;
+	public final fun build ()Lnet/plumt/vcard/VCard;
+	public final fun company (Ljava/lang/String;)Lnet/plumt/vcard/VCard$Builder;
+	public final fun displayName (Ljava/lang/String;)Lnet/plumt/vcard/VCard$Builder;
+	public final fun emails (Ljava/util/List;)Lnet/plumt/vcard/VCard$Builder;
+	public final fun familyName (Ljava/lang/String;)Lnet/plumt/vcard/VCard$Builder;
+	public final fun givenName (Ljava/lang/String;)Lnet/plumt/vcard/VCard$Builder;
+	public final fun note (Ljava/lang/String;)Lnet/plumt/vcard/VCard$Builder;
+	public final fun phones (Ljava/util/List;)Lnet/plumt/vcard/VCard$Builder;
+	public final fun title (Ljava/lang/String;)Lnet/plumt/vcard/VCard$Builder;
+	public final fun website (Ljava/lang/String;)Lnet/plumt/vcard/VCard$Builder;
+}
+
+public final class net/plumt/vcard/VCard$Companion {
+	public final fun builder ()Lnet/plumt/vcard/VCard$Builder;
+}
+
+public abstract interface class net/plumt/vcard/VCardCodec {
+	public static final field Companion Lnet/plumt/vcard/VCardCodec$Companion;
+	public static final field MAX_INPUT_CHARS I
+	public static final field VERSION Ljava/lang/String;
+	public static fun create ()Lnet/plumt/vcard/VCardCodec;
+	public abstract fun decode (Ljava/lang/String;)Lnet/plumt/vcard/VCardParseResult;
+	public abstract fun encode (Lnet/plumt/vcard/VCard;)Ljava/lang/String;
+}
+
+public final class net/plumt/vcard/VCardCodec$Companion {
+	public static final field MAX_INPUT_CHARS I
+	public static final field VERSION Ljava/lang/String;
+	public final fun create ()Lnet/plumt/vcard/VCardCodec;
+}
+
+public abstract interface class net/plumt/vcard/VCardParseError {
+	public static final field Companion Lnet/plumt/vcard/VCardParseError$Companion;
+	public static fun getValues ()Ljava/util/List;
+}
+
+public final class net/plumt/vcard/VCardParseError$Companion {
+	public final fun getValues ()Ljava/util/List;
+}
+
+public final class net/plumt/vcard/VCardParseError$Empty : net/plumt/vcard/VCardParseError {
+	public static final field INSTANCE Lnet/plumt/vcard/VCardParseError$Empty;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class net/plumt/vcard/VCardParseError$NoCard : net/plumt/vcard/VCardParseError {
+	public static final field INSTANCE Lnet/plumt/vcard/VCardParseError$NoCard;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class net/plumt/vcard/VCardParseError$NoContent : net/plumt/vcard/VCardParseError {
+	public static final field INSTANCE Lnet/plumt/vcard/VCardParseError$NoContent;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class net/plumt/vcard/VCardParseError$TooLong : net/plumt/vcard/VCardParseError {
+	public static final field INSTANCE Lnet/plumt/vcard/VCardParseError$TooLong;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class net/plumt/vcard/VCardParseError$Unterminated : net/plumt/vcard/VCardParseError {
+	public static final field INSTANCE Lnet/plumt/vcard/VCardParseError$Unterminated;
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class net/plumt/vcard/VCardParseResult {
+}
+
+public final class net/plumt/vcard/VCardParseResult$Failure : net/plumt/vcard/VCardParseResult {
+	public fun <init> (Lnet/plumt/vcard/VCardParseError;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getError ()Lnet/plumt/vcard/VCardParseError;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class net/plumt/vcard/VCardParseResult$Success : net/plumt/vcard/VCardParseResult {
+	public fun <init> (Ljava/util/List;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCard ()Lnet/plumt/vcard/VCard;
+	public final fun getCards ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class net/plumt/vcard/VCardPhone {
+	public fun <init> (Ljava/lang/String;)V
+	public fun <init> (Ljava/lang/String;Lnet/plumt/vcard/VCardPhoneType;)V
+	public synthetic fun <init> (Ljava/lang/String;Lnet/plumt/vcard/VCardPhoneType;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getNumber ()Ljava/lang/String;
+	public final fun getType ()Lnet/plumt/vcard/VCardPhoneType;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class net/plumt/vcard/VCardPhoneType {
+	public static final field Companion Lnet/plumt/vcard/VCardPhoneType$Companion;
+	public static final field Home Lnet/plumt/vcard/VCardPhoneType;
+	public static final field Mobile Lnet/plumt/vcard/VCardPhoneType;
+	public static final field Work Lnet/plumt/vcard/VCardPhoneType;
+	public final fun getName ()Ljava/lang/String;
+	public static final fun getValues ()Ljava/util/List;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class net/plumt/vcard/VCardPhoneType$Companion {
+	public final fun getValues ()Ljava/util/List;
+}
+
